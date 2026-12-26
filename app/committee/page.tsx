@@ -94,7 +94,7 @@ export default function CommitteePage() {
                 <div className="lg:col-span-2">
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                     {selectedDepartment.members.map((member) => (
-                      <div key={member.id} className="group relative">
+                      <div key={member.id}>
                         <div className="relative w-full aspect-square">
                           <Image
                             src={member.image || "/placeholder.svg"}
@@ -102,13 +102,9 @@ export default function CommitteePage() {
                             fill
                             className="object-cover rounded-lg"
                           />
-                          <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-60 transition-all duration-300 rounded-lg flex items-end">
-                            <div className="p-3 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                              <p className="font-semibold text-sm">{member.name}</p>
-                              <p className="text-xs text-cyan-400">{member.position}</p>
-                            </div>
-                          </div>
                         </div>
+                        <p className="mt-2 text-center text-white font-semibold text-sm">{member.name}</p>
+                        {member.position && <p className="text-center text-xs text-cyan-400">{member.position}</p>}
                       </div>
                     ))}
                   </div>

@@ -33,7 +33,7 @@ export default function EventsPage() {
         {/* Filter Buttons */}
         <div className="flex justify-center mb-8">
           <div className="bg-slate-800/50 backdrop-blur-sm rounded-lg p-1 border border-cyan-500/30">
-            {["all", "upcoming", "past"].map((filterType) => (
+            {["all", ...(upcomingEvents.length > 0 ? ["upcoming"] : []), "past"].map((filterType) => (
               <button
                 key={filterType}
                 onClick={() => setFilter(filterType as any)}
@@ -141,12 +141,12 @@ export default function EventsPage() {
           <div className="bg-slate-800 border border-cyan-500/50 rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
             <div className="relative">
               {/* Modal Header with Image */}
-              <div className="relative h-64 md:h-80">
+              <div className="relative h-64 md:h-80 overflow-hidden">
                 <Image
                   src={selectedEvent.image || "/placeholder.svg"}
                   alt={selectedEvent.title}
                   fill
-                  className="object-cover"
+                  className="object-cover scale-[1.4] -translate-y-8 md:scale-100 md:translate-y-0"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-800 via-transparent to-transparent" />
                 <button
@@ -163,7 +163,7 @@ export default function EventsPage() {
                   >
                     {selectedEvent.isUpcoming ? "Upcoming Event" : "Past Event"}
                   </span>
-                  <h2 className="text-3xl font-bold text-white">{selectedEvent.title}</h2>
+                  <h2 className="text-xl md:text-3xl font-bold text-white pr-6">{selectedEvent.title}</h2>
                 </div>
               </div>
 

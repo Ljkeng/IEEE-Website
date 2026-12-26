@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { ChevronDown, ChevronUp, Search, Mail, MessageCircle, Phone } from "lucide-react"
+import { ChevronDown, ChevronUp, Search, Mail, Phone } from "lucide-react"
 
 interface FAQ {
   id: number
@@ -92,7 +92,7 @@ export default function FAQsPage() {
       category: "general",
       question: "How can I stay updated with your activities?",
       answer:
-        "Follow us on our social media channels (Instagram, Facebook, LinkedIn), join our WhatsApp/Telegram groups, check our website regularly, and subscribe to our newsletter. We also have notice boards around the Faculty of Computer Science with event announcements.",
+        "Follow us on our social media channels (Instagram, Facebook, LinkedIn), check our website regularly, and subscribe to our newsletter. We also have notice boards around the Faculty of Computer Science with event announcements.",
     },
     {
       id: 12,
@@ -233,22 +233,13 @@ export default function FAQsPage() {
               Our team is here to help! Reach out to us through any of the following channels.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
               <div className="bg-slate-800/50 border border-cyan-500/30 rounded-lg p-6 hover:border-cyan-400/50 transition-colors">
                 <Mail className="w-8 h-8 text-cyan-400 mx-auto mb-3" />
                 <h3 className="text-white font-semibold mb-2">Email Us</h3>
-                <p className="text-gray-300 text-sm mb-3">Get a response within 24 hours</p>
+                <p className="text-gray-300 text-sm mb-3">Contact the current committee</p>
                 <a href="mailto:ieee.cs@um.edu.my" className="text-cyan-400 hover:text-cyan-300 text-sm underline">
                   ieee.cs@um.edu.my
-                </a>
-              </div>
-
-              <div className="bg-slate-800/50 border border-cyan-500/30 rounded-lg p-6 hover:border-cyan-400/50 transition-colors">
-                <MessageCircle className="w-8 h-8 text-cyan-400 mx-auto mb-3" />
-                <h3 className="text-white font-semibold mb-2">Join Our Chat</h3>
-                <p className="text-gray-300 text-sm mb-3">Connect with our community</p>
-                <a href="#" className="text-cyan-400 hover:text-cyan-300 text-sm underline">
-                  WhatsApp Group
                 </a>
               </div>
 

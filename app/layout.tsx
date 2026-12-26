@@ -22,6 +22,9 @@ export default function RootLayout({
       <body className={inter.className}>
         <Navbar />
         <main>{children}</main>
+        <footer className="bg-[#1a1f2e] py-4 text-center text-sm text-gray-400">
+          2025 committee website. No longer updated.
+        </footer>
       </body>
     </html>
   )
