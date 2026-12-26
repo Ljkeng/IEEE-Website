@@ -36,6 +36,20 @@ export const formatEventDate = (date: string) =>
     new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
 
 export const events: Event[] = [
+    {
+        id: 8,
+        title: "AI Robotics for Sustainable & Resilient Urban Community Development",
+        image: "/images/event-placeholder.jpg",
+        slug: "ai-robotics-webinar-2025",
+        date: "2025-12-11",
+        time: "",
+        location: "Online",
+        attendees: 0,
+        category: "Webinar",
+        description:
+            "A webinar by Dr Zati from Universiti Malaya on using AI robotics in urban communities.",
+        isUpcoming: false,
+    },
     // Source: https://events.vtools.ieee.org/m/517232
     {
         id: 1,
