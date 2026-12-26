@@ -1,9 +1,13 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Calendar, Users, ArrowRight, Code, Lightbulb, Network } from "lucide-react"
-import { hicomMembers, events } from "./data"
+import { hicomMembers, events, formatEventDate } from "./data"
 
 export default function Home() {
+  const recentPastEvents = events
+    .filter((event) => event.isUpcoming == false)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 2)
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -88,11 +92,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Upcoming Events Preview */}
+      {/* Past Events Preview (hidden when there are none) */}
+      {recentPastEvents.length > 0 && (
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-900">Upcoming Events</h2>
+            <h2 className="text-3xl font-bold text-gray-900">Past Events</h2>
             <Link
               href="/events"
               className="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center gap-1"
@@ -103,7 +108,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {events.filter(event => event.isUpcoming == true).slice(0, 2).map((event) => (
+            {recentPastEvents.map((event) => (
               <div key={event.id} className="bg-gray-50 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
                 <div className="flex">
                   <div className="w-1/3">
@@ -120,12 +125,14 @@ export default function Home() {
                     <div className="flex items-center gap-4 text-sm text-gray-600">
                       <div className="flex items-center gap-1">
                         <Calendar className="w-4 h-4" />
-                        <span>{new Date(event.date).toLocaleDateString()}</span>
+                        <span>{formatEventDate(event.date)}</span>
                       </div>
-                      <div className="flex items-center gap-1">
-                        <Users className="w-4 h-4" />
-                        <span>{event.attendees} attending</span>
-                      </div>
+                      {event.attendees > 0 && (
+                        <div className="flex items-center gap-1">
+                          <Users className="w-4 h-4" />
+                          <span>{event.attendees} attended</span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -134,6 +141,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Leadership Preview */}
       <section className="py-16 bg-gray-900">

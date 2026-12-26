@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import { Calendar, Clock, MapPin, Users, X, ArrowRight } from "lucide-react"
-import { Event, events } from "../data"
+import { Event, events, formatEventDate } from "../data"
 
 export default function EventsPage() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
@@ -51,6 +51,15 @@ export default function EventsPage() {
           </div>
         </div>
 
+        {/* Empty State */}
+        {filteredEvents.length === 0 && (
+          <p className="text-center text-gray-300 py-12">
+            {filter === "upcoming"
+              ? "No upcoming events right now. Please check back soon."
+              : "No events to show yet. Please check back soon."}
+          </p>
+        )}
+
         {/* Events Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredEvents.map((event) => (
@@ -93,20 +102,26 @@ export default function EventsPage() {
                   <div className="space-y-2 text-sm text-gray-300">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4 text-cyan-400" />
-                      <span>{new Date(event.date).toLocaleDateString()}</span>
+                      <span>{formatEventDate(event.date)}</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-cyan-400" />
-                      <span>{event.time}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-cyan-400" />
-                      <span>{event.location}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Users className="w-4 h-4 text-cyan-400" />
-                      <span>{event.attendees} attendees</span>
-                    </div>
+                    {event.time && (
+                      <div className="flex items-center gap-2">
+                        <Clock className="w-4 h-4 text-cyan-400" />
+                        <span>{event.time}</span>
+                      </div>
+                    )}
+                    {event.location && (
+                      <div className="flex items-center gap-2">
+                        <MapPin className="w-4 h-4 text-cyan-400" />
+                        <span>{event.location}</span>
+                      </div>
+                    )}
+                    {event.attendees > 0 && (
+                      <div className="flex items-center gap-2">
+                        <Users className="w-4 h-4 text-cyan-400" />
+                        <span>{event.attendees} attendees</span>
+                      </div>
+                    )}
                   </div>
 
                   <div className="mt-4 flex items-center text-cyan-400 text-sm font-medium">
@@ -163,30 +178,36 @@ export default function EventsPage() {
                         <Calendar className="w-5 h-5 text-cyan-400" />
                         <div>
                           <p className="text-white font-medium">Date</p>
-                          <p className="text-gray-300">{new Date(selectedEvent.date).toLocaleDateString()}</p>
+                          <p className="text-gray-300">{formatEventDate(selectedEvent.date)}</p>
                         </div>
                       </div>
-                      <div className="flex items-center gap-3">
-                        <Clock className="w-5 h-5 text-cyan-400" />
-                        <div>
-                          <p className="text-white font-medium">Time</p>
-                          <p className="text-gray-300">{selectedEvent.time}</p>
+                      {selectedEvent.time && (
+                        <div className="flex items-center gap-3">
+                          <Clock className="w-5 h-5 text-cyan-400" />
+                          <div>
+                            <p className="text-white font-medium">Time</p>
+                            <p className="text-gray-300">{selectedEvent.time}</p>
+                          </div>
                         </div>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <MapPin className="w-5 h-5 text-cyan-400" />
-                        <div>
-                          <p className="text-white font-medium">Location</p>
-                          <p className="text-gray-300">{selectedEvent.location}</p>
+                      )}
+                      {selectedEvent.location && (
+                        <div className="flex items-center gap-3">
+                          <MapPin className="w-5 h-5 text-cyan-400" />
+                          <div>
+                            <p className="text-white font-medium">Location</p>
+                            <p className="text-gray-300">{selectedEvent.location}</p>
+                          </div>
                         </div>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <Users className="w-5 h-5 text-cyan-400" />
-                        <div>
-                          <p className="text-white font-medium">Attendees</p>
-                          <p className="text-gray-300">{selectedEvent.attendees} people</p>
+                      )}
+                      {selectedEvent.attendees > 0 && (
+                        <div className="flex items-center gap-3">
+                          <Users className="w-5 h-5 text-cyan-400" />
+                          <div>
+                            <p className="text-white font-medium">Attendees</p>
+                            <p className="text-gray-300">{selectedEvent.attendees} people</p>
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
                   </div>
 

@@ -31,9 +31,28 @@ export interface Department {
     members: Member[]
 }
 
+// Fixed locale and timezone so every visitor sees the same calendar date
+export const formatEventDate = (date: string) =>
+    new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
+
 export const events: Event[] = [
+    // Source: https://events.vtools.ieee.org/m/517232
+    {
+        id: 1,
+        title: "Introduction to Python and Git",
+        image: "/images/event-placeholder.jpg",
+        slug: "intro-python-git-2025",
+        date: "2025-10-31",
+        time: "9:00 AM - 12:00 PM",
+        location: "BK1, Faculty of Computer Science and Information Technology, UM",
+        attendees: 27,
+        category: "Workshop",
+        description:
+            "A beginner-friendly morning workshop covering Python fundamentals, including data types, loops and functions, and how to manage projects with GitHub and essential Git commands.",
+        isUpcoming: false,
+    },
     // {
-    //     id: 1,
+    //     id: 7,
     //     title: "Data Structure Workshop",
     //     image: "/images/event-placeholder.jpg",
     //     slug: "ds-workshop-2025",
@@ -86,20 +105,6 @@ export const events: Event[] = [
     //     category: "Competition",
     //     description:
     //         "Annual programming competition featuring algorithmic challenges and problem-solving tasks. Participants competed in teams to solve complex programming problems within time constraints.",
-    //     isUpcoming: true,
-    // },
-    // {
-    //     id: 5,
-    //     title: "IEEE Hack Track",
-    //     image: "/images/event-placeholder.jpg",
-    //     slug: "hack-track-2025",
-    //     date: "2025-08-09",
-    //     time: "9:00 AM - 5:00 PM",
-    //     location: "Online Platform (CTFd.io)",
-    //     attendees: 80,
-    //     category: "Competition",
-    //     description:
-    //         "",
     //     isUpcoming: true,
     // },
     // {
